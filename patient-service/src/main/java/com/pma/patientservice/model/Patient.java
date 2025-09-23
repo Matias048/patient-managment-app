@@ -13,10 +13,10 @@ public class Patient {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "patientSequence")
     @SequenceGenerator(name="patientSequenceGenerator", sequenceName = "patient_generator", allocationSize = 1)
-    private int id;
+    private long id;
 
     @UUID
-    @Column(name = "publicId")
+    @Column(name = "public_Id")
     private String publicId;
 
     @Column(nullable = false)
@@ -29,9 +29,9 @@ public class Patient {
     @Column(nullable = false)
     private String address;
 
-    @Column(nullable = false)
+    @Column(name = "birth_Date",nullable = false)
     private LocalDate birthDate;
 
-    @Column(nullable = false)
+    @Column(name="registration_Date",nullable = false)
     private LocalDate registrationDate;
 }
