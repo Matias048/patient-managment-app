@@ -3,7 +3,8 @@ package com.pma.patientservice.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import lombok.Data;
-import org.hibernate.validator.constraints.UUID;
+import org.hibernate.annotations.UuidGenerator;
+import java.util.UUID;
 
 import java.time.LocalDate;
 
@@ -11,13 +12,13 @@ import java.time.LocalDate;
 @Data
 public class Patient {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "patientSequence")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "patientSequenceGenerator")
     @SequenceGenerator(name="patientSequenceGenerator", sequenceName = "patient_generator", allocationSize = 1)
     private long id;
 
-    @UUID
-    @Column(name = "public_Id")
-    private String publicId;
+    @UuidGenerator
+    @Column(name = "public_Id", nullable = false)
+    private UUID publicId;
 
     @Column(nullable = false)
     private String name;

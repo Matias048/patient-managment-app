@@ -1,5 +1,6 @@
 package com.pma.patientservice.service;
 
+import com.pma.patientservice.dto.PatientRequestDTO;
 import com.pma.patientservice.dto.PatientResponseDTO;
 import com.pma.patientservice.mapper.PatientMapper;
 import com.pma.patientservice.model.Patient;
@@ -23,4 +24,14 @@ public class PatientService {
         return patients.stream()
                 .map(PatientMapper::toDto).toList();
     }
+
+    public PatientResponseDTO createPatient(PatientRequestDTO patientRequestDTO) {
+        Patient newPatient = patientRepository.save(
+                PatientMapper.toModel(patientRequestDTO));
+
+        return PatientMapper.toDto(newPatient);
+    }
+
+
+
 }

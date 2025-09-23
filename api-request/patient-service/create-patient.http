@@ -1,0 +1,13 @@
+### GET request to example server
+POST http://localhost:8000/v1/patients
+Content-Type: application/json
+
+{
+  "name": "Pablo",
+  "email": "pablotest@gmail.com",
+  "address": "Calle Pio XII",
+  "dateOfBirth": "1990-08-01",
+  "registeredDate": "2025-09-23"
+}
+
+###
